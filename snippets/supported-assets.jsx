@@ -112,24 +112,24 @@ export const AssetRow = ({ chain, assets }) => {
 
   return (
     <tr>
-      <td
-        className="flex items-center gap-2 w-full whitespace-nowrap border-r-[1px] border-[#e5e1e2] dark:border-[#454143]/50"
-        colSpan={4}
-      >
-        <Frame
-          className={`pointer-events-none w-[20px] ${
-            useSquareLogo ? " rounded-none " : ""
-          }`}
-        >
-          <img
-            src={chain.icon}
-            alt={chain.chain}
-            className="aspect-square w-full"
-          />
-        </Frame>
-        <strong>{chain.name ?? titilize(getChainName(chain.chain))}</strong>
+      {/* The cell stays a table cell so its border runs the full row height; flex goes inside. */}
+      <td className="align-top whitespace-nowrap border-r-[1px] border-[#e5e1e2] dark:border-[#454143]/50">
+        <div className="flex items-center gap-2">
+          <Frame
+            className={`pointer-events-none w-[20px] ${
+              useSquareLogo ? " rounded-none " : ""
+            }`}
+          >
+            <img
+              src={chain.icon}
+              alt={chain.chain}
+              className="aspect-square w-full"
+            />
+          </Frame>
+          <strong>{chain.name ?? titilize(getChainName(chain.chain))}</strong>
+        </div>
       </td>
-      <td colSpan={4}>
+      <td className="w-full align-top">
         <div className="flex gap-4 flex-wrap mx-2">
           {assets.map((asset, i) => (
             <a
@@ -222,7 +222,7 @@ export const SupportedAssets = ({ url }) => {
       <thead>
         <tr>
           <th>Chain</th>
-          <th colSpan="4">Assets</th>
+          <th>Assets</th>
         </tr>
       </thead>
       <tbody>
